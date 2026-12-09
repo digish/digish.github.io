@@ -4,9 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campfire Habits — Consistency habits with friends</title>
+    <title>Campfire Habits — Keep the fire burning</title>
     <meta name="description"
-        content="Campfire Habits helps you build habits with consistency scores, a calm campfire home screen, and optional circles that sync quietly through your Google Drive.">
+        content="Campfire Habits — local-first habit tracking with consistency scores, two-tap logging, and optional campfire circles. No streak shame, no social feed.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://digish.github.io/project/campfirehabits/">
+    <meta property="og:title" content="Campfire Habits">
+    <meta property="og:description" content="Consistency over streaks. Quiet circles with friends when you want company.">
+    <meta property="og:image" content="https://digish.github.io/project/campfirehabits.png">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,10 +62,18 @@
         }
 
         header .tagline {
+            color: var(--flame);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0.75rem 0 0;
+        }
+
+        header .lede {
             color: var(--muted);
-            font-size: 1.15rem;
-            margin: 0.75rem auto 0;
-            max-width: 520px;
+            font-size: 1.05rem;
+            margin: 0.65rem auto 0;
+            max-width: 540px;
+            line-height: 1.5;
         }
 
         .container {
@@ -72,9 +85,9 @@
         .stores {
             display: flex;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 0.75rem;
             justify-content: center;
-            margin: 2rem 0;
+            margin: 2rem 0 0.5rem;
         }
 
         .btn {
@@ -93,10 +106,17 @@
 
         .btn-outline {
             border: 1px solid var(--border);
-            color: var(--text);
+            color: var(--muted);
+            cursor: default;
         }
 
-        .btn:hover { transform: translateY(-1px); }
+        .btn:hover:not(.btn-outline) { transform: translateY(-1px); }
+
+        .store-note {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin: 0;
+        }
 
         .grid {
             display: grid;
@@ -122,6 +142,7 @@
             margin: 0;
             color: var(--muted);
             font-size: 0.95rem;
+            line-height: 1.45;
         }
 
         footer {
@@ -140,33 +161,42 @@
     <header>
         <img src="../campfirehabits.png" alt="Campfire Habits" class="logo" width="96" height="96">
         <h1>Campfire Habits</h1>
-        <p class="tagline">Keep the fire burning — consistency over streaks, with optional circles that glow together.</p>
+        <p class="tagline">Keep the fire burning</p>
+        <p class="lede">Build habits with rolling consistency—not reset-to-zero streaks. Log in two taps. Join quiet circles when you want warmth, not a feed.</p>
         <div class="stores">
-            <a class="btn btn-primary"
-                href="https://play.google.com/store/apps/details?id=com.campfirehabits.app"
-                target="_blank" rel="noopener">Get it on Google Play</a>
-            <a class="btn btn-outline" href="../campfirehabits.html">Quick download link</a>
+            <a class="btn btn-primary" id="app-store-link"
+                href="https://apps.apple.com/app/id6842404133"
+                target="_blank" rel="noopener">Download on the App Store</a>
+            <span class="btn btn-outline" id="play-store-badge">Google Play — coming soon</span>
         </div>
-        <p style="color: var(--muted); font-size: 0.9rem;">iOS — coming soon</p>
+        <p class="store-note"><a href="../campfirehabits.html" style="color: var(--flame);">Smart download link</a> · Circle invites use <a href="link.html" style="color: var(--flame);">join link</a></p>
     </header>
 
     <div class="container">
         <div class="grid">
             <div class="card">
-                <h3>Local-first habits</h3>
-                <p>Log in two taps. Your data lives on your device; optional Google Drive backup stays in your account.</p>
+                <h3>Local-first</h3>
+                <p>Habits and check-ins stay on your device. Circles use secure cloud sync only when you sign in and opt in—never a habit upload dump.</p>
             </div>
             <div class="card">
                 <h3>Consistency, not shame</h3>
-                <p>Rolling consistency scores and heatmaps — no reset-to-zero streak anxiety.</p>
+                <p>7-day, 30-day, and all-time scores with heatmaps. Personal bests without the anxiety of losing a streak counter.</p>
             </div>
             <div class="card">
-                <h3>Campfire circles</h3>
-                <p>Invite friends with a link or QR. Sync quietly through a shared Drive folder you control.</p>
+                <h3>Two-tap logging</h3>
+                <p>Tap a habit or throw a log on the campfire home screen. Extra context lives in a sheet, not a seven-step form.</p>
             </div>
             <div class="card">
-                <h3>Private by default</h3>
-                <p>Keep habits personal, or link only what you want friends to see — no social feed.</p>
+                <h3>Quiet circles</h3>
+                <p>Invite friends with a link or QR. Warm nods and shared flame—no chat threads, no failure leaderboards.</p>
+            </div>
+            <div class="card">
+                <h3>You choose what shares</h3>
+                <p>Keep habits private by default. Link only what you want friends to see—public consistency %, not private notes.</p>
+            </div>
+            <div class="card">
+                <h3>Campfire Plus</h3>
+                <p>Optional one-time unlock for larger circles and premium polish. Processed by Apple or Google; we never see your card.</p>
             </div>
         </div>
     </div>
@@ -177,8 +207,25 @@
             · <a href="terms-of-service.html">Terms of Service</a>
             · <a href="mailto:digish.pandya@gmail.com">digish.pandya@gmail.com</a>
         </p>
-        <p>Circle invites open via <a href="link.html">unified link</a> (install app, then tap again to join).</p>
+        <p>Got an invite? Open the link on your phone, install from the store, then tap the same link again to join.</p>
     </footer>
+
+    <script src="js/campfirehabits-store.js"></script>
+    <script>
+        (function () {
+            var store = window.CampfireHabitsStore;
+            if (!store) return;
+            var appStore = document.getElementById('app-store-link');
+            if (appStore) appStore.href = store.iosStoreUrl;
+            var playBadge = document.getElementById('play-store-badge');
+            if (playBadge && store.androidPlayLive && store.androidStoreUrl) {
+                playBadge.outerHTML =
+                    '<a class="btn btn-outline" id="play-store-link" href="' +
+                    store.androidStoreUrl +
+                    '" target="_blank" rel="noopener" style="color: var(--text); cursor: pointer;">Get it on Google Play</a>';
+            }
+        })();
+    </script>
 </body>
 
 </html>

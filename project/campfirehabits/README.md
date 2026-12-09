@@ -20,10 +20,18 @@ PRIVACY_POLICY_URL=https://digish.github.io/project/campfirehabits/privacy-polic
 INVITE_JOIN_BASE_URL=https://digish.github.io/project/campfirehabits/link.html
 ```
 
+## Store URLs
+
+Edit **`js/campfirehabits-store.js`**:
+
+- `IOS_APP_ID` — matches Flutter `APP_STORE_ID` in `.env`
+- `ANDROID_PLAY_LIVE` — set `true` when Google Play is public
+
+Loaded by `index.html`, `link.html` (via deeplink), and `campfirehabits.html`.
+
 ## Analytics (TODO)
 
 - Add GA4 to `link.html`, `index.html`, and `campfirehabits.html` when IDs are ready.
-- Update `js/campfirehabits-deeplink.js` `IOS_APP_ID` when the App Store listing is live.
 
 ## Join link format
 

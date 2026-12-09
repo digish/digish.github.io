@@ -50,64 +50,76 @@
 <body>
 
     <h1>Privacy Policy</h1>
-    <p><strong>Last Updated:</strong> October 12, 2026</p>
+    <p><strong>Last Updated:</strong> December 9, 2026</p>
 
     <p>This Privacy Policy describes how <strong>Campfire Habits</strong> (“the App”) handles information when you
-        use our habit-tracking and optional social “campfire circle” features.</p>
+        use habit tracking and optional <strong>campfire circle</strong> features.</p>
 
     <div class="highlight">
-        <strong>Summary:</strong> Campfire Habits is local-first. Your habits and check-ins are stored on your device.
-        Optional Google Sign-In connects <strong>your own</strong> Google Drive for backup and for circle sync in folders
-        you control. We do not operate a Campfire Habits account server or sell your data.
+        <strong>Summary:</strong> Campfire Habits is <strong>local-first</strong>. Habits, check-ins, and most settings
+        stay on your device. We do not operate a Campfire Habits username/password server or sell your data.
+        If you join circles, you sign in with <strong>Apple or Google</strong> and the App uses <strong>Google Firebase</strong>
+        only for circle sync and account-linked circle backup—not for uploading your full habit diary.
     </div>
 
     <h2>1. Information We Collect</h2>
 
-    <h3>1.1 Account</h3>
-    <p>The App does not require a Campfire Habits username or password. A random on-device identifier is created for
-        circle features.</p>
+    <h3>1.1 Campfire Habits account</h3>
+    <p>The App does not require a separate Campfire Habits login. An on-device identifier is used for local UI.
+        Circle features use your <strong>Firebase Authentication</strong> user ID when you sign in with Apple or Google.</p>
 
-    <h3>1.2 Data on Your Device</h3>
-    <p>Habits, check-ins, settings, and circle membership metadata are stored locally (for example using on-device
-        databases such as Hive). You choose which habits are private and which are linked to a circle.</p>
+    <h3>1.2 Data on your device</h3>
+    <p>Habits, check-ins, reminders, and circle membership metadata are stored locally (for example in on-device
+        databases). You choose which habits are <strong>private</strong> and which are linked to a circle for sharing.</p>
 
-    <h3>1.3 Google Sign-In and Google Drive (Optional)</h3>
-    <p>If you connect Google Drive:</p>
+    <h3>1.3 Firebase (circles only)</h3>
+    <p>When you create, join, or sync a campfire circle, the App may send to Firebase:</p>
     <ul>
-        <li>Personal backup may be stored in your Drive <strong>app data</strong> area.</li>
-        <li>Campfire circles may use a <strong>shared folder</strong> on your Drive (or a folder you designate) to sync
-            a circle file between members.</li>
-        <li>Google’s privacy policy applies to data processed by Google:
-            <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.</li>
+        <li>Circle metadata and a merged <strong>exchange</strong> document (roster, public consistency scores you chose
+            to share, warm nods, and related circle events—not private habit notes).</li>
+        <li>Per-account <strong>cloud circle backup</strong> (circle id and invite secret) under your Firebase user,
+            so you can restore circles after reinstall.</li>
+        <li>Your Firebase <code>uid</code> and display fields needed for the circle roster.</li>
     </ul>
-    <p>We do not receive your Google password. OAuth tokens remain on your device for Drive API access.</p>
+    <p>Habits and check-ins are <strong>not</strong> uploaded to Firebase as a full backup of your journal.</p>
+    <p>Firebase is operated by Google; its privacy policy applies:
+        <a href="https://firebase.google.com/support/privacy" rel="noopener">firebase.google.com/support/privacy</a>.
+        Apple Sign-In and Google Sign-In are subject to Apple’s and Google’s policies respectively.</p>
 
-    <h3>1.4 Circle Invites</h3>
+    <h3>1.4 Circle invites</h3>
     <p>Invite links contain a circle identifier and a shared secret so friends can join. Treat invite links like
         passwords—anyone with the link may join that circle.</p>
 
-    <h3>1.5 Support Email</h3>
+    <h3>1.5 Purchases</h3>
+    <p>Optional in-app purchases (such as Campfire Plus) are processed by Apple or Google. We receive purchase
+        status from the store to unlock features; we do not receive your payment card details.</p>
+
+    <h3>1.6 Support email</h3>
     <p>If you email us at <a href="mailto:digish.pandya@gmail.com">digish.pandya@gmail.com</a>, we receive your
         address and message content to respond.</p>
 
     <h2>2. How We Use Information</h2>
     <ul>
-        <li>Provide habit tracking, metrics, reminders, and optional circle sync.</li>
+        <li>Provide habit tracking, consistency metrics, reminders, widgets, and optional circle sync.</li>
+        <li>Restore your cloud circle list when you use in-app restore on a new device.</li>
         <li>Improve the App and fix issues when you contact support.</li>
     </ul>
 
     <h2>3. Sharing</h2>
-    <p>We do not sell your personal information. Circle members see only what the App shares in the circle sync file
-        (for example public consistency scores and linked habit activity you choose to share—not private notes).</p>
+    <p>We do not sell your personal information. Circle members see only what the App writes into the circle
+        exchange (for example public consistency percentages and linked habit activity you chose to share—not private
+        notes or private habits).</p>
 
     <h2>4. Children</h2>
     <p>The App is not directed at children under 13. We do not knowingly collect personal information from children.</p>
 
-    <h2>5. Your Choices</h2>
+    <h2>5. Your choices</h2>
     <ul>
-        <li>Keep habits private and do not join circles.</li>
-        <li>Disconnect Google Drive from the App and revoke access in your Google account settings.</li>
+        <li>Track habits without joining circles or signing in.</li>
+        <li>Keep habits private and link only what you want shared.</li>
+        <li>Sign out of cloud features and delete cloud circle data from in-app settings where provided.</li>
         <li>Delete local data from the App where the product provides data controls.</li>
+        <li>Revoke Apple or Google access for the App in your device or account settings.</li>
     </ul>
 
     <h2>6. Changes</h2>

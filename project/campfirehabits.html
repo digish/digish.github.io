@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Campfire Habits - App Download</title>
 <meta name="title" content="Campfire Habits - Download Now">
-<meta name="description" content="Campfire Habits — build habits with consistency, not streak pressure. Quiet circles with friends on Google Drive.">
+<meta name="description" content="Campfire Habits — build habits with consistency, not streak pressure. Quiet circles with friends.">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://digish.github.io/project/campfirehabits.html">
 <meta property="og:title" content="Campfire Habits">
-<meta property="og:description" content="Keep the fire burning. Download Campfire Habits for Android (iOS coming soon).">
+<meta property="og:description" content="Keep the fire burning. Download Campfire Habits on the App Store.">
 <meta property="og:image" content="https://digish.github.io/project/campfirehabits.png">
 
 <style>
@@ -61,36 +61,37 @@
     <div class="loader" id="loader"></div>
     <h2 id="status">Opening store…</h2>
     <p id="hint" style="font-size: 0.9rem; opacity: 0.9;">
-      Not moving? <a id="manual-link" href="https://play.google.com/store/apps/details?id=com.campfirehabits.app">Google Play</a>
+      Not moving? <a id="manual-link" href="https://apps.apple.com/app/id6842404133">App Store</a>
       or <a href="https://digish.github.io/project/campfirehabits/">learn more</a>.
     </p>
   </div>
 
+<script src="campfirehabits/js/campfirehabits-store.js"></script>
 <script>
 (function() {
-  const IOS_APP_ID = "";
-  const IOS_URL = IOS_APP_ID ? "https://apps.apple.com/app/id" + IOS_APP_ID : "";
-  const ANDROID_URL = "https://play.google.com/store/apps/details?id=com.campfirehabits.app&pcampaignid=web_share";
-  const MARKETING_URL = "https://digish.github.io/project/campfirehabits/";
+  var store = window.CampfireHabitsStore || {};
+  var IOS_URL = store.iosStoreUrl || 'https://apps.apple.com/app/id6842404133';
+  var ANDROID_URL = store.androidPlayLive ? store.androidStoreUrl : '';
+  var MARKETING_URL = store.marketingUrl || 'https://digish.github.io/project/campfirehabits/';
 
-  const statusEl = document.getElementById('status');
-  const hintEl = document.getElementById('hint');
-  const loaderEl = document.getElementById('loader');
-  const manualLink = document.getElementById('manual-link');
+  var statusEl = document.getElementById('status');
+  var hintEl = document.getElementById('hint');
+  var loaderEl = document.getElementById('loader');
+  var manualLink = document.getElementById('manual-link');
 
-  const ua = navigator.userAgent || navigator.vendor || window.opera;
-  let platform = "Desktop";
+  var ua = navigator.userAgent || navigator.vendor || window.opera;
+  var platform = 'Desktop';
 
   if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
-    platform = "iOS";
+    platform = 'iOS';
   } else if (/android/i.test(ua)) {
-    platform = "Android";
+    platform = 'Android';
   }
 
-  function showIosSoon() {
+  function showAndroidSoon() {
     loaderEl.style.display = 'none';
-    statusEl.innerText = 'iOS coming soon';
-    hintEl.innerHTML = 'Android: <a href="' + ANDROID_URL + '">Google Play</a>. ' +
+    statusEl.innerText = 'Google Play coming soon';
+    hintEl.innerHTML = 'iPhone: <a href="' + IOS_URL + '">App Store</a>. ' +
       '<a href="' + MARKETING_URL + '">About the app</a>.';
   }
 
@@ -101,15 +102,15 @@
   }
 
   if (platform === 'Android') {
-    redirectTo(ANDROID_URL, 'Opening Google Play…');
+    if (ANDROID_URL) {
+      redirectTo(ANDROID_URL, 'Opening Google Play…');
+    } else {
+      showAndroidSoon();
+    }
     return;
   }
   if (platform === 'iOS') {
-    if (IOS_URL) {
-      redirectTo(IOS_URL, 'Opening App Store…');
-    } else {
-      showIosSoon();
-    }
+    redirectTo(IOS_URL, 'Opening App Store…');
     return;
   }
   redirectTo(MARKETING_URL, 'Learn about Campfire Habits…');

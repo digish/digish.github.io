@@ -7,18 +7,27 @@
 (function (global) {
   'use strict';
 
-  var IOS_APP_ID = ''; // Set when live on App Store, e.g. '1234567890'
-  var ANDROID_PACKAGE = 'com.campfirehabits.app';
-  var IOS_STORE_URL = IOS_APP_ID
-    ? 'https://apps.apple.com/app/id' + IOS_APP_ID
+  var storeConfig = global.CampfireHabitsStore || {};
+  var IOS_APP_ID = storeConfig.iosAppId || '6842404133';
+  var ANDROID_PACKAGE =
+    storeConfig.androidPackage || 'com.campfirehabits.app';
+  var ANDROID_PLAY_LIVE = storeConfig.androidPlayLive === true;
+  var IOS_STORE_URL =
+    storeConfig.iosStoreUrl ||
+    (IOS_APP_ID
+      ? 'https://apps.apple.com/app/id' + IOS_APP_ID
+      : '');
+  var ANDROID_STORE_URL = ANDROID_PLAY_LIVE
+    ? storeConfig.androidStoreUrl ||
+      'https://play.google.com/store/apps/details?id=' +
+        ANDROID_PACKAGE +
+        '&pcampaignid=web_share'
     : '';
-  var ANDROID_STORE_URL =
-    'https://play.google.com/store/apps/details?id=' +
-    ANDROID_PACKAGE +
-    '&pcampaignid=web_share';
   var APP_DOWNLOAD_PAGE =
+    storeConfig.appDownloadPage ||
     'https://digish.github.io/project/campfirehabits.html';
   var MARKETING_PAGE =
+    storeConfig.marketingUrl ||
     'https://digish.github.io/project/campfirehabits/';
 
   function detectPlatform() {
@@ -34,7 +43,7 @@
 
   function storeUrlForPlatform(platform) {
     if (platform === 'iOS' && IOS_STORE_URL) return IOS_STORE_URL;
-    if (platform === 'Android') return ANDROID_STORE_URL;
+    if (platform === 'Android' && ANDROID_STORE_URL) return ANDROID_STORE_URL;
     return MARKETING_PAGE;
   }
 
@@ -136,9 +145,18 @@
           statusEl.textContent = 'Get Campfire Habits';
           if (hintEl) {
             hintEl.innerHTML =
-              'iOS coming soon. Android: <a href="' +
-              ANDROID_STORE_URL +
-              '">Google Play</a>. After installing, tap the invite link again.';
+              'Download from the App Store when available. After installing, tap the invite link again.';
+          }
+          if (loaderEl) loaderEl.style.display = 'none';
+          return;
+        }
+        if (platform === 'Android' && !ANDROID_STORE_URL) {
+          statusEl.textContent = 'Android coming soon';
+          if (hintEl) {
+            hintEl.innerHTML =
+              '<a href="' +
+              MARKETING_PAGE +
+              '">About Campfire Habits</a>. After Android launches, install and tap this invite again.';
           }
           if (loaderEl) loaderEl.style.display = 'none';
           return;
