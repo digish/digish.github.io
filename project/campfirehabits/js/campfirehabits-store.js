@@ -7,13 +7,11 @@
   var IOS_APP_ID = '6842404133';
   var ANDROID_PACKAGE = 'com.campfirehabits.app';
   /** Set true when the Play listing is public. */
-  var ANDROID_PLAY_LIVE = false;
+  var ANDROID_PLAY_LIVE = true;
 
   var iosStoreUrl = 'https://apps.apple.com/app/id' + IOS_APP_ID;
   var androidStoreUrl = ANDROID_PLAY_LIVE
-    ? 'https://play.google.com/store/apps/details?id=' +
-      ANDROID_PACKAGE +
-      '&pcampaignid=web_share'
+    ? 'https://play.google.com/store/apps/details?id=' + ANDROID_PACKAGE
     : '';
 
   global.CampfireHabitsStore = {
