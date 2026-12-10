@@ -5,11 +5,13 @@
   'use strict';
 
   var IOS_APP_ID = '6842404133';
+  var IOS_APP_SLUG = 'campfire-habits';
   var ANDROID_PACKAGE = 'com.campfirehabits.app';
   /** Set true when the Play listing is public. */
   var ANDROID_PLAY_LIVE = true;
 
-  var iosStoreUrl = 'https://apps.apple.com/app/id' + IOS_APP_ID;
+  var iosStoreUrl =
+    'https://apps.apple.com/us/app/' + IOS_APP_SLUG + '/id' + IOS_APP_ID;
   var androidStoreUrl = ANDROID_PLAY_LIVE
     ? 'https://play.google.com/store/apps/details?id=' + ANDROID_PACKAGE
     : '';

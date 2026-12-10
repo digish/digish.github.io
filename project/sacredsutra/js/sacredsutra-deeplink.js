@@ -12,7 +12,7 @@
 
   var IOS_APP_ID = '6798266974';
   var IOS_STORE_URL =
-    'https://apps.apple.com/app/id' + IOS_APP_ID;
+    'https://apps.apple.com/us/app/sacred-sutra/id' + IOS_APP_ID;
   var ANDROID_STORE_URL =
     'https://play.google.com/store/apps/details?id=org.komal.sacredsutra&pcampaignid=web_share';
   var APP_DOWNLOAD_PAGE =

@@ -61,7 +61,7 @@
     <div class="loader" id="loader"></div>
     <h2 id="status">Opening store…</h2>
     <p id="hint" style="font-size: 0.9rem; opacity: 0.9;">
-      Not moving? <a id="manual-link" href="https://apps.apple.com/app/id6842404133">App Store</a>
+      Not moving? <a id="manual-link" href="https://apps.apple.com/us/app/campfire-habits/id6842404133">App Store</a>
       or <a href="https://digish.github.io/project/campfirehabits/">learn more</a>.
     </p>
   </div>
@@ -70,7 +70,9 @@
 <script>
 (function() {
   var store = window.CampfireHabitsStore || {};
-  var IOS_URL = store.iosStoreUrl || 'https://apps.apple.com/app/id6842404133';
+  var IOS_URL =
+    store.iosStoreUrl ||
+    'https://apps.apple.com/us/app/campfire-habits/id6842404133';
   var ANDROID_URL = store.androidPlayLive ? store.androidStoreUrl : '';
   var MARKETING_URL = store.marketingUrl || 'https://digish.github.io/project/campfirehabits/';
 

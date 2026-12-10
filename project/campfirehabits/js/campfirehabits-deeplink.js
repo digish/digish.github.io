@@ -15,7 +15,7 @@
   var IOS_STORE_URL =
     storeConfig.iosStoreUrl ||
     (IOS_APP_ID
-      ? 'https://apps.apple.com/app/id' + IOS_APP_ID
+      ? 'https://apps.apple.com/us/app/campfire-habits/id' + IOS_APP_ID
       : '');
   var ANDROID_STORE_URL = ANDROID_PLAY_LIVE
     ? storeConfig.androidStoreUrl ||
