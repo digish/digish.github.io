@@ -106,11 +106,26 @@
 
         .btn-outline {
             border: 1px solid var(--border);
-            color: var(--muted);
-            cursor: default;
+            color: var(--text);
+            background: transparent;
         }
 
-        .btn:hover:not(.btn-outline) { transform: translateY(-1px); }
+        .stores a.btn,
+        .stores a.btn:visited {
+            -webkit-text-fill-color: currentColor;
+        }
+
+        .stores .btn-primary,
+        .stores .btn-primary:visited {
+            color: #1a0f08;
+        }
+
+        .stores .btn-outline,
+        .stores .btn-outline:visited {
+            color: var(--text);
+        }
+
+        .btn:hover { transform: translateY(-1px); }
 
         .store-note {
             color: var(--muted);
@@ -154,6 +169,38 @@
         }
 
         footer a { color: var(--flame); text-decoration: none; }
+
+        @media (max-width: 640px) {
+            header {
+                padding: 2.75rem 1rem 2rem;
+            }
+
+            header h1 {
+                font-size: 1.85rem;
+            }
+
+            .stores {
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                max-width: 320px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .stores .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 2rem 1rem 3rem;
+            }
+        }
     </style>
 </head>
 
@@ -166,8 +213,10 @@
         <div class="stores">
             <a class="btn btn-primary" id="app-store-link"
                 href="https://apps.apple.com/us/app/campfire-habits/id6842404133"
-                target="_blank" rel="noopener">Download on the App Store</a>
-            <span class="btn btn-outline" id="play-store-badge">Google Play — coming soon</span>
+                target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+            <a class="btn btn-outline" id="play-store-link"
+                href="https://play.google.com/store/apps/details?id=com.campfirehabits.app"
+                target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
         </div>
         <p class="store-note"><a href="../campfirehabits.html" style="color: var(--flame);">Smart download link</a> · Circle invites use <a href="link.html" style="color: var(--flame);">join link</a></p>
     </header>
@@ -213,17 +262,29 @@
     <script src="js/campfirehabits-store.js"></script>
     <script>
         (function () {
-            var store = window.CampfireHabitsStore;
-            if (!store) return;
+            var store = window.CampfireHabitsStore || {};
+            var ua = navigator.userAgent || '';
+            var isAndroid = /android/i.test(ua);
+            var isIos =
+                /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+
             var appStore = document.getElementById('app-store-link');
-            if (appStore) appStore.href = store.iosStoreUrl;
-            var playBadge = document.getElementById('play-store-badge');
-            if (playBadge && store.androidPlayLive && store.androidStoreUrl) {
-                playBadge.outerHTML =
-                    '<a class="btn btn-outline" id="play-store-link" href="' +
-                    store.androidStoreUrl +
-                    '" target="_blank" rel="noopener" style="color: var(--text); cursor: pointer;">Get it on Google Play</a>';
+            var playStore = document.getElementById('play-store-link');
+            if (store.iosStoreUrl && appStore) {
+                appStore.href = store.iosStoreUrl;
             }
+            if (
+                store.androidPlayLive &&
+                store.androidStoreUrl &&
+                playStore
+            ) {
+                playStore.href = store.androidStoreUrl;
+            } else if (playStore && !store.androidPlayLive) {
+                playStore.style.display = 'none';
+            }
+
+            if (isAndroid && appStore) appStore.style.display = 'none';
+            if (isIos && playStore) playStore.style.display = 'none';
         })();
     </script>
 </body>

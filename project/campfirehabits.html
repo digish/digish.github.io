@@ -61,7 +61,7 @@
     <div class="loader" id="loader"></div>
     <h2 id="status">Opening store…</h2>
     <p id="hint" style="font-size: 0.9rem; opacity: 0.9;">
-      Not moving? <a id="manual-link" href="https://apps.apple.com/us/app/campfire-habits/id6842404133">App Store</a>
+      Not moving? <a id="manual-link" href="https://play.google.com/store/apps/details?id=com.campfirehabits.app">Google Play</a>
       or <a href="https://digish.github.io/project/campfirehabits/">learn more</a>.
     </p>
   </div>
@@ -81,13 +81,13 @@
   var loaderEl = document.getElementById('loader');
   var manualLink = document.getElementById('manual-link');
 
-  var ua = navigator.userAgent || navigator.vendor || window.opera;
+  var ua = navigator.userAgent || navigator.vendor || window.opera || '';
   var platform = 'Desktop';
 
-  if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
-    platform = 'iOS';
-  } else if (/android/i.test(ua)) {
+  if (/android/i.test(ua)) {
     platform = 'Android';
+  } else if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+    platform = 'iOS';
   }
 
   function showAndroidSoon() {
@@ -100,10 +100,15 @@
   function redirectTo(url, label) {
     manualLink.href = url;
     statusEl.innerText = label;
-    setTimeout(function() { window.location.replace(url); }, 1200);
+    window.setTimeout(function() {
+      window.location.href = url;
+    }, 400);
   }
 
   if (platform === 'Android') {
+    manualLink.href = ANDROID_URL ||
+      'https://play.google.com/store/apps/details?id=com.campfirehabits.app';
+    manualLink.textContent = 'Google Play';
     if (ANDROID_URL) {
       redirectTo(ANDROID_URL, 'Opening Google Play…');
     } else {
@@ -111,6 +116,8 @@
     }
     return;
   }
+  manualLink.href = IOS_URL;
+  manualLink.textContent = 'App Store';
   if (platform === 'iOS') {
     redirectTo(IOS_URL, 'Opening App Store…');
     return;
