@@ -15,8 +15,10 @@
     'https://apps.apple.com/us/app/sacred-sutra/id' + IOS_APP_ID;
   var ANDROID_STORE_URL =
     'https://play.google.com/store/apps/details?id=org.komal.sacredsutra&pcampaignid=web_share';
-  var APP_DOWNLOAD_PAGE =
+  var APP_SMART_DOWNLOAD =
     'https://digish.github.io/project/sacredsutra.html';
+  var APP_LANDING_DOWNLOAD =
+    'https://digish.github.io/project/sacredsutra/#download';
 
   var ROUTES = {
     reading: function (params) {
@@ -43,7 +45,7 @@
   function storeUrlForPlatform(platform) {
     if (platform === 'iOS') return IOS_STORE_URL;
     if (platform === 'Android') return ANDROID_STORE_URL;
-    return APP_DOWNLOAD_PAGE;
+    return APP_SMART_DOWNLOAD;
   }
 
   function parseQuery(search) {
@@ -103,7 +105,7 @@
       if (hintEl) {
         hintEl.innerHTML =
           'Get the app: <a href="' +
-          APP_DOWNLOAD_PAGE +
+          APP_LANDING_DOWNLOAD +
           '">Sacred Sutra</a>';
       }
       if (loaderEl) loaderEl.style.display = 'none';
