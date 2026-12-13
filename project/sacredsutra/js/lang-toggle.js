@@ -15,6 +15,8 @@
       storeFreeNote:
         'No ads or payment required to read and listen to the authentic Mahabharata and Ramayana. A nominal one-time purchase—or an optional ad—unlocks advanced research tools only.',
       smartLink: 'Smart download link',
+      socialInstagram: '@sacredsutra.app',
+      socialYoutube: 'YouTube',
       heroTitle: 'The Full Epic, Structured for Seekers',
       heroBody:
         'Sacred Sutra is an offline library for India’s sacred epics—the texts themselves, not digests. Explore stories, characters, sacred geography, and teachings with tools built for reading, search, and listening on your commute.',
@@ -52,7 +54,7 @@
         'Primarily offline. Reading progress and preferences stay on your device. No accounts required.',
       videoTitle: 'See Sacred Sutra in action',
       videoBody:
-        'Short demos and feature highlights on our YouTube channel—more clips added regularly.',
+        'Short demos on YouTube; updates and reels on Instagram.',
       videoProblemTitle: 'What Sacred Sutra solves',
       videoListenTitle: 'Listen in the app',
       videoYoutube: 'More on YouTube',
@@ -106,6 +108,8 @@
       storeFreeNote:
         'प्रामाणिक महाभारत और रामायण पढ़ने और सुनने के लिए न विज्ञापन चाहिए, न भुगतान। सामान्य एक बार का भुगतान या वैकल्पिक विज्ञापन केवल उन्नत शोध औज़ारों के लिए है।',
       smartLink: 'स्मार्ट डाउनलोड लिंक',
+      socialInstagram: '@sacredsutra.app',
+      socialYoutube: 'YouTube',
       heroTitle: 'पूरा इतिहास, साधकों के लिए सुव्यवस्थित',
       heroBody:
         'सेक्रेड सूत्र भारत के पवित्र इतिहासों की ऑफ़लाइन लाइब्रेरी है—सार नहीं, मूल पाठ। कहानियाँ, पात्र, पवित्र भूगोल और शिक्षाएँ पढ़ने, खोज और सुनने के औज़ारों से खोजें।',
@@ -143,7 +147,7 @@
         'मुख्य रूप से ऑफ़लाइन। प्रगति और पसंद आपके डिवाइस पर। खाता नहीं चाहिए।',
       videoTitle: 'सेक्रेड सूत्र देखें',
       videoBody:
-        'हमारे YouTube चैनल पर छोटे डेमो और फ़ीचर क्लिप—नियमित अपडेट।',
+        'YouTube पर छोटे डेमो; Instagram पर अपडेट और रील्स।',
       videoProblemTitle: 'सेक्रेड सूत्र किस समस्या का समाधान है',
       videoListenTitle: 'ऐप में सुनें',
       videoYoutube: 'और YouTube पर',
