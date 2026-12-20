@@ -35,8 +35,17 @@ rm -f "$HUB/swarmeter/hero-src.png"
 
 # --- Bhagavad Gita ---
 sips -z 512 512 "$GITA/assets/icon/icon_square.png" --out "$HUB/bhagavad-gita/icon-512.png" >/dev/null
-ffmpeg -y -i "$ROOT/images/gita.png" -vf "crop=iw:iw/2:0:0,scale=1200:600" "$HUB/bhagavad-gita/hero-src.png"
-cwebp -q 84 "$HUB/bhagavad-gita/hero-src.png" -o "$HUB/bhagavad-gita/hero.webp"
+GITA_HERO="$HUB/bhagavad-gita/appstore-header-1920x1080.png"
+if [[ -f "$GITA_HERO" ]]; then
+  GW=$(sips -g pixelWidth "$GITA_HERO" | awk '/pixelWidth/{print $2}')
+  GH=$(sips -g pixelHeight "$GITA_HERO" | awk '/pixelHeight/{print $2}')
+  GC=$((GW / 2))
+  GY=$(((GH - GC) / 2))
+  ffmpeg -y -i "$GITA_HERO" -vf "crop=${GW}:${GC}:0:${GY},scale=1200:600" -frames:v 1 "$HUB/bhagavad-gita/hero-src.png"
+else
+  ffmpeg -y -i "$ROOT/images/gita.png" -vf "crop=iw:iw/2:0:0,scale=1200:600" -frames:v 1 "$HUB/bhagavad-gita/hero-src.png"
+fi
+cwebp -q 86 "$HUB/bhagavad-gita/hero-src.png" -o "$HUB/bhagavad-gita/hero.webp"
 rm -f "$HUB/bhagavad-gita/hero-src.png"
 
 # --- Campfire Habits ---

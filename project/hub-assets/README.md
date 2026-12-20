@@ -11,6 +11,7 @@ Each app has a folder with **hub tile** assets (always) and **Learn more** stagi
 | `header-throw-log.jpg` | Campfire: **hub** hero source (2:1 crop) |
 | `feature_graphic_1024x500.png` | Campfire: **landing page** banner only (`campfirehabits/images/`) |
 | `app-store-search-results.jpg` | Swar Meter: **hub** hero source (2:1 crop) |
+| `appstore-header-1920x1080.png` | Bhagavad Gita: **hub** hero source (2:1 crop) |
 | `purpose.txt` | Problem-led copy (shown on hub card) |
 
 Regenerate heroes and icons:
