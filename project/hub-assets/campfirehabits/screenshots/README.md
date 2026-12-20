@@ -1,0 +1,1 @@
+Add 3–6 current Play/App Store phone screenshots as `01.webp`, `02.webp`, … after exporting from device or store console.

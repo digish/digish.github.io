@@ -1,0 +1,44 @@
+{
+  "apps": [
+    {
+      "id": "swarmeter",
+      "name": "Swar Meter",
+      "purposeFile": "swarmeter/purpose.txt",
+      "hero": "swarmeter/hero.webp",
+      "icon": "swarmeter/icon-512.png",
+      "accent": { "primary": "#D35400", "accent": "#E67E22" },
+      "learnMore": "swarmeter/",
+      "privacy": "swarmeter/privacy_policy.html"
+    },
+    {
+      "id": "campfirehabits",
+      "name": "Campfire Habits",
+      "purposeFile": "campfirehabits/purpose.txt",
+      "hero": "campfirehabits/hero.webp",
+      "icon": "campfirehabits/icon-512.png",
+      "accent": { "primary": "#ff8c3a", "accent": "#e85d2a" },
+      "learnMore": "campfirehabits/",
+      "privacy": "campfirehabits/privacy-policy.html"
+    },
+    {
+      "id": "bhagavad-gita",
+      "name": "Shrimad Bhagvad Gita",
+      "purposeFile": "bhagavad-gita/purpose.txt",
+      "hero": "bhagavad-gita/hero.webp",
+      "icon": "bhagavad-gita/icon-512.png",
+      "accent": { "primary": "#FF9933", "accent": "#FF512F" },
+      "learnMore": "bhagavad_gita/",
+      "privacy": "bhagavad_gita/privacy-policy.html"
+    },
+    {
+      "id": "sacredsutra",
+      "name": "Sacred Sutra",
+      "purposeFile": "sacredsutra/purpose.txt",
+      "hero": "sacredsutra/hero.webp",
+      "icon": "sacredsutra/icon-512.png",
+      "accent": { "primary": "#C9A227", "accent": "#C45C26" },
+      "learnMore": "sacredsutra/",
+      "privacy": "sacredsutra/privacy-policy.html"
+    }
+  ]
+}

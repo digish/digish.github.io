@@ -12,7 +12,9 @@
     <meta property="og:url" content="https://digish.github.io/project/campfirehabits/">
     <meta property="og:title" content="Campfire Habits">
     <meta property="og:description" content="Consistency over streaks. Quiet circles with friends when you want company.">
-    <meta property="og:image" content="https://digish.github.io/project/campfirehabits.png">
+    <meta property="og:image" content="https://digish.github.io/project/campfirehabits/images/feature_graphic_1024x500.png">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="500">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,6 +50,13 @@
                 var(--bg);
             min-height: 100vh;
             box-shadow: 0 0 0 1px var(--border);
+        }
+
+        .landing-feature {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-bottom: 1px solid var(--border);
         }
 
         header {
@@ -195,8 +204,10 @@
 </head>
 
 <body>
+    <img class="landing-feature" src="images/feature_graphic_1024x500.png"
+        alt="Campfire Habits — Keep the fire burning" width="1024" height="500" fetchpriority="high">
     <header>
-        <img src="../campfirehabits.png" alt="Campfire Habits" class="logo" width="96" height="96">
+        <img src="images/app-icon-512.png" alt="" class="logo" width="96" height="96">
         <h1>Campfire Habits</h1>
         <p class="tagline">Keep the fire burning</p>
         <p class="lede">Build habits with rolling consistency—not reset-to-zero streaks. Log in two taps. Join quiet circles when you want warmth, not a feed.</p>
