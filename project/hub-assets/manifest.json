@@ -39,6 +39,16 @@
       "accent": { "primary": "#C9A227", "accent": "#C45C26" },
       "learnMore": "sacredsutra/",
       "privacy": "sacredsutra/privacy-policy.html"
+    },
+    {
+      "id": "handsfreejapa",
+      "name": "Hands-free Japa",
+      "purposeFile": "handsfreejapa/purpose.txt",
+      "hero": "handsfreejapa/hero.webp",
+      "icon": "handsfreejapa/icon-512.png",
+      "accent": { "primary": "#E6A15C", "accent": "#C4843F" },
+      "learnMore": "handsfreejapa/",
+      "privacy": "handsfreejapa/privacy-policy.html"
     }
   ]
 }

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hands-free Japa - App Download</title>
+<meta name="title" content="Hands-free Japa - Download">
+<meta name="description" content="Hands-free Japa — voice mala counter and sankalpa for naam jaap and Hanuman Chalisa. Open the App Store or Google Play for your phone.">
+<link rel="canonical" href="https://digish.github.io/project/handsfreejapa/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://digish.github.io/project/handsfreejapa.html">
+<meta property="og:title" content="Hands-free Japa">
+<meta property="og:description" content="Hands-Free Voice Mala. Bolte Jao, Jaap Hota Jaye. Download for your device.">
+<meta property="og:image" content="https://digish.github.io/project/handsfreejapa/og.webp">
+
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://digish.github.io/project/handsfreejapa.html">
+<meta property="twitter:title" content="Hands-free Japa">
+<meta property="twitter:description" content="Voice mala and sankalpa for iOS and Android.">
+<meta property="twitter:image" content="https://digish.github.io/project/handsfreejapa/og.webp">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X130K5R42Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-X130K5R42Z');
+</script>
+
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(160deg, #1A1612 0%, #12100E 50%, #2A2118 100%);
+    text-align: center;
+    color: #D6CEC2;
+  }
+  .container {
+    background: rgba(255, 243, 224, 0.06);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 320px;
+    width: 90%;
+    border: 1px solid rgba(230, 161, 92, 0.22);
+  }
+  .app-logo {
+    width: 100px;
+    height: 100px;
+    border-radius: 22%;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+  .loader {
+    border: 3px solid rgba(255,255,255,0.2);
+    border-top: 3px solid #E6A15C;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px auto;
+  }
+  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  a { color: #E6A15C; text-decoration: underline; font-weight: bold; }
+  h2 { font-size: 1.4rem; margin: 10px 0; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <img src="https://digish.github.io/project/handsfreejapa.png" alt="Hands-free Japa" class="app-logo">
+    <div class="loader" id="loader"></div>
+    <h2 id="status">Opening Hands-free Japa…</h2>
+    <p id="hint" style="font-size: 0.9rem; opacity: 0.9;">
+      Not moving? <a id="manual-link" href="https://digish.github.io/project/handsfreejapa/">Learn more</a>.
+    </p>
+  </div>
+
+<script src="handsfreejapa/js/handsfreejapa-store.js"></script>
+<script>
+(function() {
+  var store = window.HandsFreeJapaStore || {};
+  var IOS_URL = store.iosStoreLive ? store.iosStoreUrl : '';
+  var ANDROID_URL = store.androidPlayLive ? store.androidStoreUrl : '';
+  var MARKETING_URL = store.marketingUrl || 'https://digish.github.io/project/handsfreejapa/';
+
+  var statusEl = document.getElementById('status');
+  var hintEl = document.getElementById('hint');
+  var loaderEl = document.getElementById('loader');
+  var manualLink = document.getElementById('manual-link');
+
+  var ua = navigator.userAgent || navigator.vendor || window.opera || '';
+  var platform = 'Desktop';
+
+  if (/android/i.test(ua)) {
+    platform = 'Android';
+  } else if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+    platform = 'iOS';
+  }
+
+  function trackRedirect(url) {
+    if (typeof gtag === 'function') {
+      gtag('event', 'store_redirect', {
+        'app_name': 'Hands-free Japa',
+        'platform': platform,
+        'target_url': url,
+        'transport_type': 'beacon'
+      });
+    }
+  }
+
+  function showComingSoon(storeName) {
+    loaderEl.style.display = 'none';
+    statusEl.innerText = storeName + ' coming soon';
+    hintEl.innerHTML = '<a href="' + MARKETING_URL + '">Learn about Hands-free Japa</a>.';
+    manualLink.href = MARKETING_URL;
+    if (typeof gtag === 'function') {
+      gtag('event', 'store_coming_soon', {
+        'app_name': 'Hands-free Japa',
+        'platform': platform
+      });
+    }
+  }
+
+  function redirectTo(url, label) {
+    manualLink.href = url;
+    statusEl.innerText = label;
+    trackRedirect(url);
+    window.setTimeout(function() {
+      window.location.href = url;
+    }, 400);
+  }
+
+  if (platform === 'Android') {
+    if (ANDROID_URL) {
+      redirectTo(ANDROID_URL, 'Opening Google Play…');
+    } else {
+      showComingSoon('Google Play');
+    }
+    return;
+  }
+  if (platform === 'iOS') {
+    if (IOS_URL) {
+      redirectTo(IOS_URL, 'Opening App Store…');
+    } else {
+      showComingSoon('App Store');
+    }
+    return;
+  }
+  redirectTo(MARKETING_URL, 'Learn about Hands-free Japa…');
+})();
+</script>
+</body>
+</html>

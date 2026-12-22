@@ -8,11 +8,12 @@ SS="${SACRED_SUTRA_REPO:-/Users/Shared/workspace/apps/secredtexts/sacredsutra}"
 SWARM="${SWARMETER_REPO:-/Users/Shared/workspace/apps/swarmeter_flutter}"
 GITA="${GITA_REPO:-/Users/Shared/workspace/apps/bhagvad_gita_flutter}"
 HABIT="${HABIT_REPO:-/Users/Shared/workspace/apps/habit_ninja}"
+JAAP="${JAAP_AUTO_REPO:-/Users/Shared/workspace/apps/jaap_auto}"
 
 command -v cwebp >/dev/null || { echo "cwebp required"; exit 1; }
 command -v ffmpeg >/dev/null || { echo "ffmpeg required"; exit 1; }
 
-mkdir -p "$HUB"/{sacredsutra,bhagavad-gita,campfirehabits,swarmeter}/screenshots
+mkdir -p "$HUB"/{sacredsutra,bhagavad-gita,campfirehabits,swarmeter,handsfreejapa}/screenshots
 
 # --- Sacred Sutra ---
 cp "$ROOT/sacredsutra.png" "$HUB/sacredsutra/icon-512.png"
@@ -68,5 +69,16 @@ else
 fi
 cwebp -q 86 "$HUB/campfirehabits/hero-src.png" -o "$HUB/campfirehabits/hero.webp"
 rm -f "$HUB/campfirehabits/hero-src.png"
+
+# --- Hands-free Japa ---
+sips -z 512 512 "$JAAP/assets/icon/app_icon_1024.png" --out "$HUB/handsfreejapa/icon-512.png" >/dev/null
+JAAP_HERO="$JAAP/marketing/store/header-1920x1080.png"
+if [[ -f "$JAAP_HERO" ]]; then
+  ffmpeg -y -i "$JAAP_HERO" -vf "crop=1920:960:0:60,scale=1200:600" -frames:v 1 "$HUB/handsfreejapa/hero-src.png"
+else
+  ffmpeg -y -i "$HUB/handsfreejapa/icon-512.png" -vf "scale=1200:600:force_original_aspect_ratio=increase,crop=1200:600,boxblur=12" -frames:v 1 "$HUB/handsfreejapa/hero-src.png"
+fi
+cwebp -q 86 "$HUB/handsfreejapa/hero-src.png" -o "$HUB/handsfreejapa/hero.webp"
+rm -f "$HUB/handsfreejapa/hero-src.png"
 
 echo "Hub heroes and icons → $HUB"

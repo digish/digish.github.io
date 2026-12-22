@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hands-free Japa — Voice mala counter &amp; sankalpa for Hanuman Chalisa</title>
+    <meta name="description"
+        content="Hands-free Japa counts 108-bead naam jaap as you chant. On-device Hindi speech follows mala mantras and sankalpa stotras such as Hanuman Chalisa. Offline, no account. Bolte Jao, Jaap Hota Jaye.">
+    <link rel="canonical" href="https://digish.github.io/project/handsfreejapa/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://digish.github.io/project/handsfreejapa/">
+    <meta property="og:title" content="Hands-free Japa — Voice mala &amp; sankalpa">
+    <meta property="og:description"
+        content="Hands-Free Voice Mala. Chant naam jaap or keep a stotra vow; the app counts and follows on your phone. Offline, no sign-in.">
+    <meta property="og:image" content="https://digish.github.io/project/handsfreejapa/og.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="586">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="hi_IN">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hands-free Japa">
+    <meta name="twitter:description"
+        content="Voice mala counter and sankalpa karaoke for naam jaap, Hanuman Chalisa, and daily stotra vows.">
+    <meta name="twitter:image" content="https://digish.github.io/project/handsfreejapa/og.webp">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X130K5R42Z"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-X130K5R42Z');
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MobileApplication",
+          "name": "Hands-free Japa",
+          "alternateName": ["Hands-Free Voice Mala", "Hands free Jaap"],
+          "applicationCategory": "LifestyleApplication",
+          "operatingSystem": "Android, iOS",
+          "inLanguage": ["en", "hi"],
+          "description": "Offline mala and sankalpa app. Chant naam jaap and the phone counts 108 beads with on-device Hindi speech. Keep multi-day stotra vows with karaoke Voice Follow for Hanuman Chalisa and other texts.",
+          "url": "https://digish.github.io/project/handsfreejapa/",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "featureList": [
+            "Hands-free 108-bead mala counting from chanting",
+            "Silent manasik counting by tap, swipe, or headset play-pause",
+            "Lock-screen mala sessions",
+            "Sankalpa vows across days with Voice Follow karaoke",
+            "Hanuman Chalisa, Ram Raksha Stotra, Lalita and Vishnu Sahasranama, Shri Suktam, Shiva Mahimna Stotram",
+            "Offline practice with no account"
+          ],
+          "screenshot": [
+            "https://digish.github.io/project/handsfreejapa/screenshots/01-home.webp",
+            "https://digish.github.io/project/handsfreejapa/screenshots/07-home-2.webp",
+            "https://digish.github.io/project/handsfreejapa/screenshots/08-sankalpa.webp",
+            "https://digish.github.io/project/handsfreejapa/screenshots/02-om-namah-shivaya.webp",
+            "https://digish.github.io/project/handsfreejapa/screenshots/04-hanuman-chalisa.webp"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "name": "Hands-free Japa",
+          "url": "https://digish.github.io/project/handsfreejapa/"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does Hands-free Japa work offline?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Mala counting, sankalpa recitation, and practice history stay on the phone. An optional voice pack can be downloaded when you choose a higher-accuracy engine."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does my chanting audio leave the phone?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Voice mala and Voice Follow use on-device speech recognition. Audio is not uploaded for counting or karaoke follow."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between mala and sankalpa?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Mala is 108-bead naam jaap of a mantra such as Om Namah Shivaya. Sankalpa is a multi-day vow to recite a stotra a set number of times each day, such as Hanuman Chalisa 21 times for 21 days."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I count silent or manasik jaap?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Silent mala uses tap, swipe, or a headset play-pause click. Silent Read for sankalpa lets you scroll the text and tap +1 after each round."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can mala continue with the screen locked?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. A mala session can stay open with the screen locked. With a wired or Bluetooth headset, play-pause counts a bead."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need an account?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Hands-free Japa has no sign-in. Daily counts, streaks, and vows stay on the device."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <style>
+        :root {
+            --saffron: #E6A15C;
+            --saffron-dim: #C4843F;
+            --ivory: #D6CEC2;
+            --stone: #7A7267;
+            --cream: #FFF3E0;
+            --bg: #12100E;
+            --wash: #1A1612;
+            --surface: #1C1916;
+            --card-bg: rgba(255, 243, 224, 0.04);
+            --text: #D6CEC2;
+            --muted: #A39888;
+            --border: rgba(230, 161, 92, 0.22);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: var(--text);
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(230, 161, 92, 0.16), transparent 55%),
+                linear-gradient(180deg, var(--wash), var(--bg) 40%);
+            min-height: 100vh;
+        }
+
+        header {
+            color: white;
+            padding: 1.5rem 2rem 3.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-visual {
+            position: relative;
+            max-width: 960px;
+            margin: 0 auto 1.5rem;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .hero-visual img.hero-banner {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .hero-app-icon-wrap {
+            position: absolute;
+            top: 0.85rem;
+            right: 0.85rem;
+            width: clamp(56px, 14vw, 88px);
+            height: clamp(56px, 14vw, 88px);
+            border-radius: 22%;
+            overflow: hidden;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
+            z-index: 2;
+        }
+
+        .hero-app-icon-wrap img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.1rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--saffron);
+        }
+
+        header .tagline {
+            font-size: 1.2rem;
+            max-width: 640px;
+            margin: 0.75rem auto 0;
+            color: var(--cream);
+        }
+
+        header .lede {
+            font-size: 1.05rem;
+            max-width: 720px;
+            margin: 1rem auto 0;
+            color: var(--text);
+        }
+
+        .stores {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            justify-content: center;
+            margin-top: 1.75rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 1.35rem;
+            border-radius: 999px;
+            font-weight: 600;
+            text-decoration: none;
+            min-height: 3rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--saffron), var(--saffron-dim));
+            color: #1a120c;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--ivory);
+        }
+
+        .store-note {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .store-note a {
+            color: var(--saffron);
+            font-weight: 600;
+        }
+
+        .hindi-crawl {
+            max-width: 800px;
+            margin: 1.25rem auto 0;
+            padding: 1rem 1.25rem;
+            text-align: left;
+            font-size: 0.95rem;
+            line-height: 1.55;
+            color: #c4bcb0;
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 2rem 4rem;
+        }
+
+        .section-block { margin-bottom: 3.5rem; }
+
+        .section-block h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.75rem;
+            font-weight: 500;
+            color: var(--saffron);
+            margin: 0 0 1rem;
+            text-align: center;
+        }
+
+        .section-block p.section-lede {
+            text-align: center;
+            color: var(--muted);
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .screenshots, .lifestyle {
+            display: flex;
+            gap: 1.25rem;
+            overflow-x: auto;
+            padding: 0.5rem 0.25rem 1.5rem;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .phone, .scene {
+            flex: 0 0 auto;
+            scroll-snap-align: center;
+        }
+
+        .phone {
+            width: 180px;
+            border-radius: 28px;
+            padding: 8px;
+            background: linear-gradient(160deg, #2A2418, #121212);
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        .scene { width: 200px; }
+
+        .phone img, .scene img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 22px;
+        }
+
+        .scene img { border-radius: 16px; border: 1px solid var(--border); }
+
+        .scene figcaption {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .feature-card h3 {
+            margin: 0 0 0.75rem;
+            font-size: 1.2rem;
+            font-family: 'Fraunces', serif;
+            color: var(--saffron);
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        .catalog {
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .faq-list { max-width: 800px; margin: 0 auto; }
+
+        details.faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.75rem 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        details.faq-item summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        details.faq-item p {
+            color: var(--muted);
+            margin: 0.75rem 0 0.25rem;
+            font-size: 0.98rem;
+        }
+
+        .site-links {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--surface);
+            border-radius: 15px;
+            border: 1px solid var(--border);
+        }
+
+        .site-links p { margin: 0 0 0.75rem; color: var(--muted); }
+        .site-links a { color: var(--saffron); font-weight: 600; }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            color: #6B6560;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer a { color: var(--saffron); }
+
+        @media (max-width: 768px) {
+            header { padding: 1.25rem 1.1rem 2.5rem; }
+            .container { padding: 2rem 1.25rem; }
+            .phone { width: 150px; }
+            .scene { width: 168px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header id="download">
+        <div class="hero-visual">
+            <img class="hero-banner" src="hero.webp"
+                alt="Hands-free Japa — Hands-Free Voice Mala, Bolte Jao, Jaap Hota Jaye"
+                width="1600" height="900" fetchpriority="high">
+            <div class="hero-app-icon-wrap">
+                <img src="icon-192.png" width="192" height="192" alt="">
+            </div>
+        </div>
+        <h1>Hands-free Japa</h1>
+        <p class="tagline">Hands-Free Voice Mala · Bolte Jao, Jaap Hota Jaye.</p>
+        <p class="lede">Chant naam jaap and the phone counts each of the 108 beads. Keep a stotra sankalpa across days
+            with karaoke Voice Follow. Silent counting is there when you chant in the mind. Practice stays on your
+            phone—no account.</p>
+        <div class="stores">
+            <a class="btn btn-primary" href="../handsfreejapa.html">Get Hands-free Japa</a>
+            <a class="btn btn-outline" href="#how-it-works">See how practice works</a>
+        </div>
+        <p class="store-note">App Store and Google Play listings are coming soon.
+            <a href="../handsfreejapa.html">Smart download link</a> opens the right store on your phone when they go live.
+        </p>
+        <p class="hindi-crawl" lang="hi">
+            हैंड्स-फ्री जप — नाम जप की माला बोलते हुए गिनें। हनुमान चालीसा और अन्य स्तोत्र का संकल्प कई दिनों तक रखें।
+            आवाज़ फ़ोन पर ही पहचानी जाती है। खाता नहीं चाहिए। बोलते जाओ, जाप होता जाए।
+        </p>
+    </header>
+
+    <div class="container">
+        <section class="section-block hero-text" id="how-it-works">
+            <h2>Mala and sankalpa, without losing the count</h2>
+            <p class="section-lede">Hands-free Japa is a quiet place for daily sadhana: 108-bead naam jaap, and a vow
+                to recite a stotra across days. Home opens on today’s sankalpa, then Mala.</p>
+        </section>
+
+        <div class="screenshots" aria-label="App screenshots">
+            <div class="phone"><img src="screenshots/01-home.webp" alt="Hands-free Japa home with today’s sankalpa"
+                    width="828" height="1801" loading="eager"></div>
+            <div class="phone"><img src="screenshots/07-home-2.webp"
+                    alt="Home scrolled to Mala, Sankalpa, and today’s practice note"
+                    width="828" height="1801" loading="lazy"></div>
+            <div class="phone"><img src="screenshots/08-sankalpa.webp"
+                    alt="Sankalpa list to create a vow or recite without one"
+                    width="828" height="1801" loading="lazy"></div>
+            <div class="phone"><img src="screenshots/02-om-namah-shivaya.webp"
+                    alt="Voice mala session for Om Namah Shivaya" width="828" height="1801" loading="lazy"></div>
+            <div class="phone"><img src="screenshots/03-radhe-radhe.webp" alt="Radhe Radhe mala counting"
+                    width="828" height="1801" loading="lazy"></div>
+            <div class="phone"><img src="screenshots/06-vasudevaya.webp"
+                    alt="Om Namo Bhagavate Vasudevaya mala" width="828" height="1801" loading="lazy"></div>
+            <div class="phone"><img src="screenshots/04-hanuman-chalisa.webp"
+                    alt="Hanuman Chalisa Voice Follow karaoke" width="828" height="1801" loading="lazy"></div>
+            <div class="phone"><img src="screenshots/05-lalita-sahasranama.webp"
+                    alt="Lalita Sahasranama sankalpa recitation" width="828" height="1801" loading="lazy"></div>
+        </div>
+
+        <section class="section-block" aria-labelledby="mala-heading">
+            <h2 id="mala-heading">Hands-free mala and naam jaap</h2>
+            <p class="section-lede">Choose Voice and chant aloud. On-device Hindi recognition counts each bead of the
+                108. Choose Silent for manasik jaap: tap, swipe, or click headset play-pause. A mala can stay open with
+                the screen locked.</p>
+            <div class="features">
+                <div class="feature-card">
+                    <h3>Voice counts as you chant</h3>
+                    <p>Om Namah Shivaya, Hare Krishna Maha Mantra, Radhe Radhe, Ram, Gayatri, Mahamrityunjaya, and the
+                        rest of the catalog. Daily mala goals and streaks stay local.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Silent and headset counting</h3>
+                    <p>Tap or swipe when you chant in the mind. With a wired or Bluetooth headset, play-pause marks a
+                        bead so the phone can rest while you walk or sit.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Lock-screen mala</h3>
+                    <p>A mala session can continue with the screen locked, so jaap is not tied to watching the counter.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block" aria-labelledby="sankalpa-heading">
+            <h2 id="sankalpa-heading">Sankalpa with Voice Follow</h2>
+            <p class="section-lede">Keep a vow across days. Voice Follow highlights each line and scrolls as you recite.
+                Silent Read lets you move through the text and tap +1 after a round.</p>
+            <div class="features">
+                <div class="feature-card">
+                    <h3>Hanuman Chalisa and more</h3>
+                    <p>Bundled stotras include Hanuman Chalisa, Ram Raksha Stotra, Lalita Sahasranama, Vishnu
+                        Sahasranama, Shri Suktam, and Shiva Mahimna Stotram. Classic vows such as 21×21 sit beside
+                        Recite now.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Karaoke that keeps your place</h3>
+                    <p>The current line stays in cream while recited words settle to ivory. Dual rings show today’s
+                        recitations and progress through the path.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Scripts for the text</h3>
+                    <p>Show mantras and stotras in Devanagari, transliteration, or other Indian scripts. The microphone
+                        always listens in Hindi.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block" aria-labelledby="life-heading">
+            <h2 id="life-heading">Jaap while you live the day</h2>
+            <p class="section-lede">A mala is not required in the hand. Sit at the mandir, walk a ghat, or keep the phone
+                on the floor and chant.</p>
+            <div class="lifestyle" aria-label="Practice scenes">
+                <figure class="scene">
+                    <img src="lifestyle/ghat-dawn-walk.webp" alt="Walking a ghat at dawn while mala jaap continues on the phone"
+                        width="720" height="1280" loading="lazy">
+                    <figcaption>Dawn walk, mala on the phone</figcaption>
+                </figure>
+                <figure class="scene">
+                    <img src="lifestyle/temple-courtyard.webp" alt="Quiet jaap in a temple courtyard"
+                        width="720" height="1280" loading="lazy">
+                    <figcaption>Temple courtyard sit</figcaption>
+                </figure>
+                <figure class="scene">
+                    <img src="lifestyle/home-mandir.webp" alt="Home mandir mala and sankalpa"
+                        width="720" height="1280" loading="lazy">
+                    <figcaption>Home puja room</figcaption>
+                </figure>
+                <figure class="scene">
+                    <img src="lifestyle/sankalpa-karaoke.webp" alt="Following sankalpa lines on the phone"
+                        width="720" height="1280" loading="lazy">
+                    <figcaption>Sankalpa, line by line</figcaption>
+                </figure>
+                <figure class="scene">
+                    <img src="lifestyle/hands-free-floor.webp" alt="Hands-free jaap with the phone on the floor"
+                        width="720" height="1280" loading="lazy">
+                    <figcaption>Phone on the floor, hands free</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section-block" aria-labelledby="catalog-heading">
+            <h2 id="catalog-heading">Mantras and stotras in the app</h2>
+            <p class="catalog">Mala catalog: Om Namah Shivaya, Hare Krishna Maha Mantra, Radhe Radhe, Ram, Shri Ram Jai
+                Ram Jai Jai Ram, Om Namo Bhagavate Vasudevaya, Om Namo Narayanaya, Gayatri Mantra, Mahamrityunjaya
+                Mantra, Om Hanumate Namah, Swaminarayan, Waheguru, the Navarna mantra, and Om Shreem Mahalakshmyei Namah.
+                You can also create your own mala.</p>
+        </section>
+
+        <section class="section-block" aria-labelledby="privacy-heading">
+            <h2 id="privacy-heading">Offline, on-device, no account</h2>
+            <p class="section-lede">Counts, vows, and optional session reports stay on the phone. The microphone is asked
+                for only when you first choose Voice. Practice insights can be turned off, and session history can be
+                deleted in Settings.</p>
+        </section>
+
+        <section class="section-block" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently asked questions</h2>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Does Hands-free Japa work offline?</summary>
+                    <p>Yes. Mala counting, sankalpa recitation, and practice history stay on the phone. An optional voice
+                        pack can be downloaded when you choose a higher-accuracy engine.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Does my chanting audio leave the phone?</summary>
+                    <p>No. Voice mala and Voice Follow use on-device speech recognition. Audio is not uploaded for
+                        counting or karaoke follow.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What is the difference between mala and sankalpa?</summary>
+                    <p>Mala is 108-bead naam jaap of a mantra such as Om Namah Shivaya. Sankalpa is a multi-day vow to
+                        recite a stotra a set number of times each day, such as Hanuman Chalisa 21 times for 21 days.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I count silent or manasik jaap?</summary>
+                    <p>Yes. Silent mala uses tap, swipe, or a headset play-pause click. Silent Read for sankalpa lets you
+                        scroll the text and tap +1 after each round.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can mala continue with the screen locked?</summary>
+                    <p>Yes. A mala session can stay open with the screen locked. With a wired or Bluetooth headset,
+                        play-pause counts a bead.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Do I need an account?</summary>
+                    <p>No. Hands-free Japa has no sign-in. Daily counts, streaks, and vows stay on the device.</p>
+                </details>
+            </div>
+        </section>
+
+        <div class="site-links" id="support">
+            <p>Need help? Contact support at
+                <a href="mailto:digish.pandya@gmail.com">digish.pandya@gmail.com</a>.
+            </p>
+            <p>For how practice data is handled, read the
+                <a href="privacy-policy.html">Privacy Policy</a>.
+            </p>
+            <p><a href="../">Explore other apps</a></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Hands-free Japa · Hands-Free Voice Mala</p>
+        <p><a href="privacy-policy.html">Privacy Policy</a> ·
+            <a href="mailto:digish.pandya@gmail.com">digish.pandya@gmail.com</a></p>
+    </footer>
+</body>
+
+</html>
