@@ -37,7 +37,7 @@ Loaded by `handsfreejapa.html` and the landing page. Keep hub badges and `downlo
 
 ## Assets
 
-Regenerate WebP and icons from the Flutter repo:
+Regenerate WebP and icons from the Flutter repo’s current store header, screenshots, and loading plates:
 
 ```bash
 ./handsfreejapa/scripts/optimize-assets.sh

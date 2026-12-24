@@ -72,9 +72,9 @@ rm -f "$HUB/campfirehabits/hero-src.png"
 
 # --- Hands-free Japa ---
 sips -z 512 512 "$JAAP/assets/icon/app_icon_1024.png" --out "$HUB/handsfreejapa/icon-512.png" >/dev/null
-JAAP_HERO="$JAAP/marketing/store/header-1920x1080.png"
+JAAP_HERO="$JAAP/marketing/store/header-3840x1646.png"
 if [[ -f "$JAAP_HERO" ]]; then
-  ffmpeg -y -i "$JAAP_HERO" -vf "crop=1920:960:0:60,scale=1200:600" -frames:v 1 "$HUB/handsfreejapa/hero-src.png"
+  ffmpeg -y -i "$JAAP_HERO" -vf "crop=3292:1646:274:0,scale=1200:600" -frames:v 1 "$HUB/handsfreejapa/hero-src.png"
 else
   ffmpeg -y -i "$HUB/handsfreejapa/icon-512.png" -vf "scale=1200:600:force_original_aspect_ratio=increase,crop=1200:600,boxblur=12" -frames:v 1 "$HUB/handsfreejapa/hero-src.png"
 fi
