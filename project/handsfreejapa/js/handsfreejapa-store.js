@@ -1,17 +1,17 @@
 /**
  * Store URLs for Hands-free Japa.
- * Fill IOS_APP_ID and flip the live flags when each listing is public.
+ * Keep in sync with jaap_auto SupportLinks when IDs change.
  */
 (function (global) {
   'use strict';
 
-  var IOS_APP_ID = '';
+  var IOS_APP_ID = '6850649405';
   var IOS_APP_SLUG = 'hands-free-japa';
   var ANDROID_PACKAGE = 'com.jaapauto.jaap_auto';
   /** Set true when the App Store listing is public. */
-  var IOS_STORE_LIVE = false;
+  var IOS_STORE_LIVE = true;
   /** Set true when the Play listing is public. */
-  var ANDROID_PLAY_LIVE = false;
+  var ANDROID_PLAY_LIVE = true;
 
   var iosStoreUrl =
     IOS_STORE_LIVE && IOS_APP_ID

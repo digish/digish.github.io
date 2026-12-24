@@ -23,14 +23,17 @@ SUPPORT_EMAIL=digish.pandya@gmail.com
 
 Edit **`js/handsfreejapa-store.js`**:
 
-- `IOS_APP_ID` — App Store numeric ID
-- `IOS_STORE_LIVE` — set `true` when the App Store listing is public
+- `IOS_APP_ID` — `6850649405`
+- `IOS_STORE_LIVE` — `true`
 - `ANDROID_PACKAGE` — `com.jaapauto.jaap_auto`
-- `ANDROID_PLAY_LIVE` — set `true` when Google Play is public
+- `ANDROID_PLAY_LIVE` — `true`
 
-Until those flags are true, phones are sent to the marketing page.
+Public listings:
 
-Loaded by `handsfreejapa.html`. After listings go live, also add store badges on the hub card and landing page, and `downloadUrl` in JSON-LD.
+- App Store: `https://apps.apple.com/us/app/hands-free-japa/id6850649405`
+- Google Play: `https://play.google.com/store/apps/details?id=com.jaapauto.jaap_auto`
+
+Loaded by `handsfreejapa.html` and the landing page. Keep hub badges and `downloadUrl` in JSON-LD in sync if a listing URL changes.
 
 ## Assets
 

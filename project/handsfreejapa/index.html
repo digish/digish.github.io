@@ -51,6 +51,10 @@
           "inLanguage": ["en", "hi"],
           "description": "Offline mala and sankalpa app. Chant naam jaap and the phone counts 108 beads with on-device Hindi speech. Keep multi-day stotra vows with karaoke Voice Follow for Hanuman Chalisa and other texts.",
           "url": "https://digish.github.io/project/handsfreejapa/",
+          "downloadUrl": [
+            "https://play.google.com/store/apps/details?id=com.jaapauto.jaap_auto",
+            "https://apps.apple.com/us/app/hands-free-japa/id6850649405"
+          ],
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
           "featureList": [
             "Hands-free 108-bead mala counting from chanting",
@@ -445,11 +449,15 @@
             with karaoke Voice Follow. Silent counting is there when you chant in the mind. Practice stays on your
             phone—no account.</p>
         <div class="stores">
-            <a class="btn btn-primary" href="../handsfreejapa.html">Get Hands-free Japa</a>
-            <a class="btn btn-outline" href="#how-it-works">See how practice works</a>
+            <a class="btn btn-primary" id="app-store-link"
+                href="https://apps.apple.com/us/app/hands-free-japa/id6850649405"
+                target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+            <a class="btn btn-outline" id="play-store-link"
+                href="https://play.google.com/store/apps/details?id=com.jaapauto.jaap_auto"
+                target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
         </div>
-        <p class="store-note">App Store and Google Play listings are coming soon.
-            <a href="../handsfreejapa.html">Smart download link</a> opens the right store on your phone when they go live.
+        <p class="store-note"><a href="../handsfreejapa.html">Smart download link</a> opens the right store on your phone.
+            <a href="#how-it-works">See how practice works</a>
         </p>
         <p class="hindi-crawl" lang="hi">
             हैंड्स-फ्री जप — नाम जप की माला बोलते हुए गिनें। हनुमान चालीसा और अन्य स्तोत्र का संकल्प कई दिनों तक रखें।
@@ -632,6 +640,35 @@
         <p><a href="privacy-policy.html">Privacy Policy</a> ·
             <a href="mailto:digish.pandya@gmail.com">digish.pandya@gmail.com</a></p>
     </footer>
+
+    <script src="js/handsfreejapa-store.js"></script>
+    <script>
+        (function () {
+            var store = window.HandsFreeJapaStore || {};
+            var ua = navigator.userAgent || '';
+            var isAndroid = /android/i.test(ua);
+            var isIos =
+                /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+
+            var appStore = document.getElementById('app-store-link');
+            var playStore = document.getElementById('play-store-link');
+            if (store.iosStoreUrl && appStore) {
+                appStore.href = store.iosStoreUrl;
+            }
+            if (
+                store.androidPlayLive &&
+                store.androidStoreUrl &&
+                playStore
+            ) {
+                playStore.href = store.androidStoreUrl;
+            } else if (playStore && !store.androidPlayLive) {
+                playStore.style.display = 'none';
+            }
+
+            if (isAndroid && appStore) appStore.style.display = 'none';
+            if (isIos && playStore) playStore.style.display = 'none';
+        })();
+    </script>
 </body>
 
 </html>
