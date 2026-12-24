@@ -85,7 +85,9 @@
 (function() {
   var store = window.HandsFreeJapaStore || {};
   var IOS_URL = store.iosStoreLive ? store.iosStoreUrl : '';
-  var ANDROID_URL = store.androidPlayLive ? store.androidStoreUrl : '';
+  var ANDROID_HTTPS = store.androidPlayLive ? store.androidStoreUrlHttps : '';
+  var ANDROID_MARKET = store.androidPlayLive ? store.androidStoreUrlMarket : '';
+  var ANDROID_INTENT = store.androidPlayLive ? store.androidStoreUrlIntent : '';
   var MARKETING_URL = store.marketingUrl || 'https://digish.github.io/project/handsfreejapa/';
 
   var statusEl = document.getElementById('status');
@@ -94,20 +96,25 @@
   var manualLink = document.getElementById('manual-link');
 
   var ua = navigator.userAgent || navigator.vendor || window.opera || '';
-  var platform = 'Desktop';
 
-  if (/android/i.test(ua)) {
-    platform = 'Android';
-  } else if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
-    platform = 'iOS';
+  function detectPlatform() {
+    if (/android/i.test(ua)) return 'Android';
+    if (navigator.userAgentData && navigator.userAgentData.platform === 'Android') {
+      return 'Android';
+    }
+    if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) return 'iOS';
+    return 'Desktop';
   }
 
-  function trackRedirect(url) {
+  var platform = detectPlatform();
+
+  function trackRedirect(url, via) {
     if (typeof gtag === 'function') {
       gtag('event', 'store_redirect', {
         'app_name': 'Hands-free Japa',
         'platform': platform,
         'target_url': url,
+        'via': via || 'https',
         'transport_type': 'beacon'
       });
     }
@@ -126,18 +133,59 @@
     }
   }
 
+  function setManualPlayLink() {
+    manualLink.href = ANDROID_HTTPS;
+    manualLink.textContent = 'Open Google Play';
+    hintEl.replaceChildren(
+      document.createTextNode('Not moving? Tap '),
+      manualLink,
+      document.createTextNode('.'),
+    );
+  }
+
   function redirectTo(url, label) {
     manualLink.href = url;
     statusEl.innerText = label;
-    trackRedirect(url);
+    trackRedirect(url, 'https');
     window.setTimeout(function() {
       window.location.href = url;
     }, 400);
   }
 
+  function openAndroidPlay() {
+    statusEl.innerText = 'Opening Google Play…';
+    setManualPlayLink();
+
+    var left = false;
+    function markLeft() { left = true; }
+    window.addEventListener('blur', markLeft);
+    window.addEventListener('pagehide', markLeft);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) left = true;
+    });
+
+    var primary = ANDROID_INTENT || ANDROID_MARKET;
+    trackRedirect(primary, ANDROID_INTENT ? 'intent' : 'market');
+
+    try {
+      window.location.href = primary;
+    } catch (e) {
+      window.location.replace(ANDROID_HTTPS);
+      return;
+    }
+
+    window.setTimeout(function () {
+      window.removeEventListener('blur', markLeft);
+      if (!left && !document.hidden) {
+        trackRedirect(ANDROID_HTTPS, 'https_fallback');
+        window.location.replace(ANDROID_HTTPS);
+      }
+    }, 1600);
+  }
+
   if (platform === 'Android') {
-    if (ANDROID_URL) {
-      redirectTo(ANDROID_URL, 'Opening Google Play…');
+    if (ANDROID_HTTPS) {
+      openAndroidPlay();
     } else {
       showComingSoon('Google Play');
     }

@@ -52,7 +52,7 @@
           "description": "Offline mala and sankalpa app. Chant naam jaap and the phone counts 108 beads with on-device Hindi speech. Keep multi-day stotra vows with karaoke Voice Follow for Hanuman Chalisa and other texts.",
           "url": "https://digish.github.io/project/handsfreejapa/",
           "downloadUrl": [
-            "https://play.google.com/store/apps/details?id=com.jaapauto.jaap_auto",
+            "https://play.google.com/store/apps/details?id=com.jaapauto.jaap_auto&hl=en_IN",
             "https://apps.apple.com/us/app/hands-free-japa/id6850649405"
           ],
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -492,7 +492,7 @@
                 href="https://apps.apple.com/us/app/hands-free-japa/id6850649405"
                 target="_blank" rel="noopener noreferrer">Download on the App Store</a>
             <a class="btn btn-outline" id="play-store-link"
-                href="https://play.google.com/store/apps/details?id=com.jaapauto.jaap_auto"
+                href="https://play.google.com/store/apps/details?id=com.jaapauto.jaap_auto&amp;hl=en_IN"
                 target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
         </div>
         <p class="store-note"><a href="../handsfreejapa.html">Smart download link</a> opens the right store on your phone.
@@ -706,18 +706,26 @@
             if (store.iosStoreUrl && appStore) {
                 appStore.href = store.iosStoreUrl;
             }
-            if (
-                store.androidPlayLive &&
-                store.androidStoreUrl &&
-                playStore
-            ) {
-                playStore.href = store.androidStoreUrl;
+            var androidHttps =
+                store.androidStoreUrlHttps || store.androidStoreUrl;
+            if (store.androidPlayLive && androidHttps && playStore) {
+                playStore.href = androidHttps;
             } else if (playStore && !store.androidPlayLive) {
                 playStore.style.display = 'none';
             }
 
             if (isAndroid && appStore) appStore.style.display = 'none';
             if (isIos && playStore) playStore.style.display = 'none';
+
+            if (isAndroid && playStore && store.androidPlayLive) {
+                playStore.addEventListener('click', function (e) {
+                    var intent = store.androidStoreUrlIntent;
+                    var market = store.androidStoreUrlMarket;
+                    if (!intent && !market) return;
+                    e.preventDefault();
+                    window.location.href = intent || market;
+                });
+            }
         })();
     </script>
 </body>

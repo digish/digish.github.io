@@ -17,8 +17,24 @@
     IOS_STORE_LIVE && IOS_APP_ID
       ? 'https://apps.apple.com/us/app/' + IOS_APP_SLUG + '/id' + IOS_APP_ID
       : '';
-  var androidStoreUrl = ANDROID_PLAY_LIVE
-    ? 'https://play.google.com/store/apps/details?id=' + ANDROID_PACKAGE
+
+  var androidStoreUrlHttps = ANDROID_PLAY_LIVE
+    ? 'https://play.google.com/store/apps/details?id=' +
+      ANDROID_PACKAGE +
+      '&hl=en_IN'
+    : '';
+
+  var androidStoreUrlMarket = ANDROID_PLAY_LIVE
+    ? 'market://details?id=' + ANDROID_PACKAGE
+    : '';
+
+  /** Chrome / Samsung Internet: opens Play Store app from in-app browsers. */
+  var androidStoreUrlIntent = ANDROID_PLAY_LIVE
+    ? 'intent://details?id=' +
+      ANDROID_PACKAGE +
+      '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' +
+      encodeURIComponent(androidStoreUrlHttps) +
+      ';end'
     : '';
 
   global.HandsFreeJapaStore = {
@@ -27,7 +43,11 @@
     iosStoreUrl: iosStoreUrl,
     androidPackage: ANDROID_PACKAGE,
     androidPlayLive: ANDROID_PLAY_LIVE,
-    androidStoreUrl: androidStoreUrl,
+  /** @deprecated use androidStoreUrlHttps */
+    androidStoreUrl: androidStoreUrlHttps,
+    androidStoreUrlHttps: androidStoreUrlHttps,
+    androidStoreUrlMarket: androidStoreUrlMarket,
+    androidStoreUrlIntent: androidStoreUrlIntent,
     marketingUrl: 'https://digish.github.io/project/handsfreejapa/',
     appDownloadPage: 'https://digish.github.io/project/handsfreejapa.html',
   };
