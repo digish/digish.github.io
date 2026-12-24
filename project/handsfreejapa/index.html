@@ -129,6 +129,14 @@
               }
             }
           ]
+        },
+        {
+          "@type": "VideoObject",
+          "name": "Hanuman Chalisa Voice Follow — Hands-free Japa",
+          "description": "Sankalpa Voice Follow for Hanuman Chalisa in Hands-free Japa: on-device karaoke-style recitation on the phone.",
+          "thumbnailUrl": "https://i.ytimg.com/vi/rWVF5Vr2VVg/hqdefault.jpg",
+          "contentUrl": "https://www.youtube.com/watch?v=rWVF5Vr2VVg",
+          "embedUrl": "https://www.youtube.com/embed/rWVF5Vr2VVg"
         }
       ]
     }
@@ -424,6 +432,37 @@
 
         footer a { color: var(--saffron); }
 
+        .yt-embed-wrap {
+            position: relative;
+            width: min(720px, 100%);
+            margin: 1.5rem auto 0;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: #000;
+        }
+
+        .yt-embed-wrap iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-caption {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        .video-caption a {
+            color: var(--saffron);
+            font-weight: 600;
+        }
+
         @media (max-width: 768px) {
             header { padding: 1.25rem 1.1rem 2.5rem; }
             .container { padding: 2rem 1.25rem; }
@@ -523,6 +562,16 @@
             <h2 id="sankalpa-heading">Sankalpa with Voice Follow</h2>
             <p class="section-lede">Keep a vow across days. Voice Follow highlights each line and scrolls as you recite.
                 Silent Read lets you move through the text and tap +1 after a round.</p>
+            <div class="yt-embed-wrap" id="hanuman-chalisa-video">
+                <iframe src="https://www.youtube.com/embed/rWVF5Vr2VVg"
+                    title="Hanuman Chalisa Voice Follow in Hands-free Japa"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <p class="video-caption">Hanuman Chalisa with Voice Follow —
+                <a href="https://www.youtube.com/watch?v=rWVF5Vr2VVg" rel="noopener noreferrer"
+                    target="_blank">watch on YouTube</a>
+            </p>
             <div class="features">
                 <div class="feature-card">
                     <h3>Hanuman Chalisa and more</h3>
